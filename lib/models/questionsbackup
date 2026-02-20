@@ -1,0 +1,320 @@
+// Question model to store quiz data
+class Question {
+  final int id;
+  final String questionText;
+  final List<String> sampleAnswers;
+  final int correctAnswerIndex;
+
+  Question({
+    required this.id,
+    required this.questionText,
+    required this.sampleAnswers,
+    required this.correctAnswerIndex,
+  });
+}
+
+// Quiz data stored in memory (10 questions)
+class QuizData {
+  static final List<Question> questions = [
+  Question(
+    id: 1,
+    questionText: "What is Flutter?",
+    sampleAnswers: ["A programming language", "A mobile SDK", "A database", "A game engine"],
+    correctAnswerIndex: 1,
+  ),
+  Question(
+    id: 2,
+    questionText: "Which language is used to write Flutter apps?",
+    sampleAnswers: ["Java", "Kotlin", "Dart", "Swift"],
+    correctAnswerIndex: 2,
+  ),
+  Question(
+    id: 3,
+    questionText: "What widget is used for layout in Flutter?",
+    sampleAnswers: ["Column", "TextField", "Scaffold", "AlertDialog"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 4,
+    questionText: "Which method is called when a StatefulWidget is first created?",
+    sampleAnswers: ["build()", "initState()", "dispose()", "didUpdateWidget()"],
+    correctAnswerIndex: 1,
+  ),
+  Question(
+    id: 5,
+    questionText: "Which widget allows scrolling content?",
+    sampleAnswers: ["Container", "ListView", "Text", "Row"],
+    correctAnswerIndex: 1,
+  ),
+  Question(
+    id: 6,
+    questionText: "How do you add padding around a widget?",
+    sampleAnswers: ["Margin", "Padding widget", "Container only", "Expanded widget"],
+    correctAnswerIndex: 1,
+  ),
+  Question(
+    id: 7,
+    questionText: "Which widget shows an app bar at the top?",
+    sampleAnswers: ["AppBar", "Scaffold", "SafeArea", "Column"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 8,
+    questionText: "Which Flutter widget is used for clickable buttons?",
+    sampleAnswers: ["ElevatedButton", "Text", "Container", "Image"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 9,
+    questionText: "How do you update UI in a StatefulWidget?",
+    sampleAnswers: ["call build()", "setState()", "initState()", "dispose()"],
+    correctAnswerIndex: 1,
+  ),
+  Question(
+    id: 10,
+    questionText: "Which widget is used to display text?",
+    sampleAnswers: ["TextField", "Text", "RichText", "SelectableText"],
+    correctAnswerIndex: 1,
+  ),
+  Question(
+    id: 11,
+    questionText: "Which widget is used to display an image from the internet?",
+    sampleAnswers: ["Image.network", "Image.asset", "NetworkImageWidget", "Picture"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 12,
+    questionText: "Which widget should you use to prevent widgets from being hidden by notches?",
+    sampleAnswers: ["SafeArea", "Padding", "Scaffold", "Container"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 13,
+    questionText: "Which widget arranges children horizontally?",
+    sampleAnswers: ["Row", "Column", "Stack", "Flex"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 14,
+    questionText: "Which widget arranges children vertically?",
+    sampleAnswers: ["Column", "Row", "Stack", "GridView"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 15,
+    questionText: "Which widget allows overlapping of child widgets?",
+    sampleAnswers: ["Stack", "Column", "Row", "Container"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 16,
+    questionText: "Which widget allows a scrollable grid layout?",
+    sampleAnswers: ["GridView", "ListView", "Table", "Flex"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 17,
+    questionText: "Which widget is used for inputting text?",
+    sampleAnswers: ["TextField", "Text", "InputBox", "TextForm"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 18,
+    questionText: "Which widget can hold multiple children in a scrollable list?",
+    sampleAnswers: ["ListView", "Column", "Stack", "SingleChildScrollView"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 19,
+    questionText: "Which widget provides a floating action button?",
+    sampleAnswers: ["Scaffold", "AppBar", "FloatingButton", "Container"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 20,
+    questionText: "Which widget is used to display cards with elevation?",
+    sampleAnswers: ["Card", "Container", "Box", "MaterialButton"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 21,
+    questionText: "Which widget is used to handle gestures like taps?",
+    sampleAnswers: ["GestureDetector", "InkWell", "Both A and B", "Container"],
+    correctAnswerIndex: 2,
+  ),
+  Question(
+    id: 22,
+    questionText: "Which widget should you use to layout widgets on top of each other?",
+    sampleAnswers: ["Stack", "Column", "Row", "Flex"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 23,
+    questionText: "Which widget allows you to select a value from multiple options?",
+    sampleAnswers: ["Radio", "Checkbox", "Switch", "TextField"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 24,
+    questionText: "Which widget shows a circular progress indicator?",
+    sampleAnswers: ["CircularProgressIndicator", "LinearProgressIndicator", "ProgressBar", "Loader"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 25,
+    questionText: "Which widget is used to add space between widgets?",
+    sampleAnswers: ["Spacer", "Padding", "SizedBox", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 26,
+    questionText: "Which widget is used for dropdown menus?",
+    sampleAnswers: ["DropdownButton", "PopupMenuButton", "Menu", "SelectBox"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 27,
+    questionText: "Which widget is used to show alerts or dialogs?",
+    sampleAnswers: ["AlertDialog", "DialogBox", "Popup", "SnackBar"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 28,
+    questionText: "Which widget can be used to detect user scroll position?",
+    sampleAnswers: ["ScrollController", "ScrollListener", "ScrollPosition", "NotificationListener"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 29,
+    questionText: "Which widget allows you to create responsive layouts?",
+    sampleAnswers: ["LayoutBuilder", "MediaQuery", "Both A and B", "Expanded"],
+    correctAnswerIndex: 2,
+  ),
+  Question(
+    id: 30,
+    questionText: "Which widget is used for creating tabs?",
+    sampleAnswers: ["TabBar", "TabView", "PageView", "ListView"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 31,
+    questionText: "Which widget is used for animations in Flutter?",
+    sampleAnswers: ["AnimatedContainer", "TweenAnimationBuilder", "AnimationController", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 32,
+    questionText: "Which widget provides rounded corners?",
+    sampleAnswers: ["ClipRRect", "BorderRadius", "Container", "Padding"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 33,
+    questionText: "Which widget can be used to make a list of items swipeable?",
+    sampleAnswers: ["Dismissible", "Draggable", "SwipeableList", "ListView"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 34,
+    questionText: "Which widget helps to store small key-value data locally?",
+    sampleAnswers: ["SharedPreferences", "Hive", "Both A and B", "SQLite"],
+    correctAnswerIndex: 2,
+  ),
+  Question(
+    id: 35,
+    questionText: "Which widget is used to fetch data asynchronously?",
+    sampleAnswers: ["FutureBuilder", "StreamBuilder", "Both A and B", "AsyncWidget"],
+    correctAnswerIndex: 2,
+  ),
+  Question(
+    id: 36,
+    questionText: "Which widget allows displaying multiple pages in a swipeable view?",
+    sampleAnswers: ["PageView", "TabView", "Stack", "ListView"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 37,
+    questionText: "Which widget automatically adjusts for the keyboard?",
+    sampleAnswers: ["SingleChildScrollView", "Scaffold", "SafeArea", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 38,
+    questionText: "Which widget allows flexible layout with proportional sizing?",
+    sampleAnswers: ["Expanded", "Flexible", "Spacer", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 39,
+    questionText: "Which widget is used to play audio or video?",
+    sampleAnswers: ["VideoPlayer", "AudioPlayer", "JustAudio", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 40,
+    questionText: "Which widget allows embedding web content?",
+    sampleAnswers: ["WebView", "HtmlWidget", "IFrame", "Both A and B"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 41,
+    questionText: "Which widget is used to validate forms?",
+    sampleAnswers: ["Form", "FormField", "TextFormField", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 42,
+    questionText: "Which widget allows creating themes globally?",
+    sampleAnswers: ["Theme", "ThemeData", "MaterialApp", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 43,
+    questionText: "Which widget is used for material design icons?",
+    sampleAnswers: ["Icon", "ImageIcon", "Icons", "IconButton"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 44,
+    questionText: "Which widget allows displaying a horizontal line?",
+    sampleAnswers: ["Divider", "Line", "Container", "HorizontalRule"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 45,
+    questionText: "Which widget is used to draw custom graphics?",
+    sampleAnswers: ["CustomPaint", "Canvas", "Paint", "GraphicWidget"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 46,
+    questionText: "Which widget allows you to handle focus events?",
+    sampleAnswers: ["Focus", "FocusNode", "TextField", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 47,
+    questionText: "Which widget is used for routing between screens?",
+    sampleAnswers: ["Navigator", "PageRoute", "GoRouter", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  Question(
+    id: 48,
+    questionText: "Which widget is used to display snack bars?",
+    sampleAnswers: ["SnackBar", "Toast", "AlertDialog", "MaterialBanner"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 49,
+    questionText: "Which widget is used to create a switch button?",
+    sampleAnswers: ["Switch", "Checkbox", "Radio", "ToggleButton"],
+    correctAnswerIndex: 0,
+  ),
+  Question(
+    id: 50,
+    questionText: "Which widget can create a horizontally scrollable list?",
+    sampleAnswers: ["ListView", "SingleChildScrollView", "PageView", "All of the above"],
+    correctAnswerIndex: 3,
+  ),
+  ];
+}

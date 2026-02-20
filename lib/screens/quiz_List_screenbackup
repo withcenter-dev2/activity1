@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../models/questions.dart';
+import '../providers/quiz_state.dart';
+import '../router/app_router.dart';
+
+class QuizListScreen extends StatefulWidget {
+  const QuizListScreen({super.key});
+
+  @override
+  State<QuizListScreen> createState() => _QuezListScreenState();
+}
+
+class _QuezListScreenState extends State<QuizListScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (mounted) {
+      debugPrint("display quiz screen");
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    debugPrint('call UI here');
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Quiz App'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Available Questions',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'total: ${QuizData.questions.length} questions',
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.grey,
+              ),
+            ),
+           
+            const SizedBox(height: 16),
+            Expanded(
+              child: ListView.builder(
+                itemCount: QuizData.questions.length,
+                itemBuilder: (context, index) {
+                  final question = QuizData.questions[index];
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        child: Text('${question.id}'),
+                      ),
+                      title: Text(question.questionText),
+                      subtitle: Text(
+                        'Options: ${question.sampleAnswers.length} choices',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  // Reset quiz state and shuffle questions before starting
+                  final quizState = Provider.of<QuizState>(context, listen: false);
+                  quizState.resetQuiz();
+                  // Navigate to first question using GoRouter
+                  AppRouter.goToFirstQuestion(context);
+                },
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text(
+                  'Start Quiz',
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
